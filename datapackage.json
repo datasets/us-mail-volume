@@ -1,0 +1,225 @@
+{
+  "name": "us-mail-volume",
+  "title": "US mail volume, post offices and finances since 1789",
+  "description": "Pieces of mail handled by the US postal service in most years since 1886, with post offices, income and expenses since 1789. Mail volume peaked at 213 billion pieces in 2006 and has since halved, to 109 billion in 2025.",
+  "keywords": [
+    "us mail volume",
+    "usps statistics",
+    "pieces of mail per year",
+    "first-class mail decline",
+    "number of post offices",
+    "postal service history"
+  ],
+  "licenses": [
+    {
+      "name": "Facts (USPS statistics)",
+      "title": "Statistics published by the United States Postal Service (Historian and Postal Facts); facts are not subject to copyright. Source: USPS.",
+      "path": "https://about.usps.com/who-we-are/postal-history/pieces-of-mail-since-1789.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "title": "USPS Historian, Pieces of Mail Handled, Number of Post Offices, Income, and Expenses Since 1789 (February 2021)",
+      "path": "https://about.usps.com/who-we-are/postal-history/pieces-of-mail-since-1789.pdf"
+    },
+    {
+      "title": "USPS Postal Facts, table facts (2016-2025)",
+      "path": "https://facts.usps.com/table-facts/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/us-mail-volume.csv",
+      "name": "volume",
+      "title": "Pieces of mail handled per year, 1847-2025",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (USPS fiscal year in recent decades)."
+          },
+          {
+            "name": "pieces_of_mail",
+            "type": "integer",
+            "description": "Pieces of mail handled."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "USPS Historian (to 2020) or USPS Postal Facts (2021-2025, rounded to 0.1 billion)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/us-mail-history.csv",
+      "name": "history",
+      "title": "Mail handled, post offices, income and expenses, 1789-2020 (USPS Historian)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "pieces_of_mail",
+            "type": "integer",
+            "description": "Pieces of mail handled: 1847, then every year from 1886 except 1914-1922 and 1924-1925; empty where the Historian gives none."
+          },
+          {
+            "name": "post_offices",
+            "type": "integer",
+            "description": "Number of post offices."
+          },
+          {
+            "name": "income_usd",
+            "type": "integer",
+            "description": "Income, US dollars (nominal).",
+            "unit": "US dollars"
+          },
+          {
+            "name": "expenses_usd",
+            "type": "integer",
+            "description": "Expenses, US dollars (nominal).",
+            "unit": "US dollars"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Note (1789 covers three months)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/us-mail-recent.csv",
+      "name": "recent",
+      "title": "Revenue and mail volume by class, 2016-2025 (USPS Postal Facts)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Fiscal year."
+          },
+          {
+            "name": "operating_revenue_billion_usd",
+            "type": "number",
+            "description": "Annual operating revenue, billions of US dollars.",
+            "unit": "billion US dollars"
+          },
+          {
+            "name": "mail_volume_billion",
+            "type": "number",
+            "description": "Total mail volume, billions of pieces.",
+            "unit": "billions"
+          },
+          {
+            "name": "first_class_billion",
+            "type": "number",
+            "description": "First-Class Mail volume, billions of pieces.",
+            "unit": "billions"
+          },
+          {
+            "name": "shipping_packages_billion",
+            "type": "number",
+            "description": "Shipping and package volume, billions of pieces.",
+            "unit": "billions"
+          },
+          {
+            "name": "marketing_mail_billion",
+            "type": "number",
+            "description": "Marketing mail volume, billions of pieces.",
+            "unit": "billions"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "volume",
+      "title": "US mail volume peaked at 213 billion pieces in 2006 and has since halved",
+      "description": "Pieces of mail handled by the US postal service each year with a figure, billions, 1847-2025; lines join years with no figure (before 1886, 1914-1922, 1924-1925). 109 billion pieces were handled in 2025.",
+      "resources": [
+        "volume"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.pieces_of_mail) / 1e9",
+            "as": "bn"
+          },
+          {
+            "calculate": "datetime(toNumber(datum.year), 6, 1)",
+            "as": "date"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "color": "#111827",
+          "point": {
+            "size": 10,
+            "color": "#111827"
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "bn",
+            "type": "quantitative",
+            "title": "Pieces of mail (billions)"
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "bn",
+              "title": "Billions",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
