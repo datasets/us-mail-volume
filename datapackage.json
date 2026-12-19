@@ -1,7 +1,7 @@
 {
   "name": "us-mail-volume",
   "title": "US mail volume, post offices and finances since 1789",
-  "description": "Pieces of mail handled by the US postal service in most years since 1886, with post offices, income and expenses since 1789. Mail volume peaked at 213 billion pieces in 2006 and has since halved, to 109 billion in 2025.",
+  "description": "US mail volume peaked at 213 billion pieces in 2006 and has since halved, to 109 billion in 2025. Pieces of mail handled by the US postal service in most years since 1886, with post offices, income and expenses since 1789.",
   "keywords": [
     "us mail volume",
     "usps statistics",
@@ -186,11 +186,7 @@
         "mark": {
           "type": "line",
           "strokeWidth": 2,
-          "color": "#111827",
-          "point": {
-            "size": 10,
-            "color": "#111827"
-          }
+          "color": "#111827"
         },
         "encoding": {
           "x": {
