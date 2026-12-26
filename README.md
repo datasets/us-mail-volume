@@ -27,7 +27,7 @@ Values are copied from USPS. The two sources agree to within 0.1 billion where t
 ## Caveats
 
 - **Nominal dollars.** Income and expenses are not adjusted for inflation.
-- **Losses include accounting charges.** The large 2012 loss reflects payments into the retiree health benefits fund required by a 2006 law.
+- **Losses include accounting charges.** Most of the large 2012 loss was $11.1 billion that a 2006 law required for future retirees' health care, which the Postal Service [counted as a cost but did not pay](https://about.usps.com/news/national-releases/2012/pr12_131.htm).
 - **Rounding.** The Historian rounds many figures to the nearest thousand or million; Postal Facts to 0.1 billion or coarser (First-Class Mail for 2023-2025 in whole billions).
 
 ## Source and licence
