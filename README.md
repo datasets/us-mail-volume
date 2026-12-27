@@ -4,7 +4,7 @@ This is a frozen snapshot, retrieved on 19 December 2026 (see Upkeep).
 
 ## What stands out
 
-- **The letter's long rise and fall.** The postal service handled 7 billion pieces in 1900, 45 billion in 1950 and a peak of 213 billion in 2006. By 2025 it was 109 billion, half the peak.
+- **Mail's long rise and fall.** The postal service handled 7 billion pieces in 1900, 45 billion in 1950 and a peak of 213 billion in 2006. By 2025 it was 109 billion, half the peak.
 - **Letters and marketing mail have both fallen by about 30% since 2016**: First-Class Mail from 61 billion pieces to 42 billion in 2025, marketing mail from 81 billion to 57 billion, while packages rose from 5.2 billion to a peak of 7.6 billion in 2021 (6.8 billion in 2025).
 - **Fewer post offices.** There were 76,945 post offices in 1901, the peak, and 26,362 in 2020. Expenses exceeded income in every year from 2007 to 2020.
 
